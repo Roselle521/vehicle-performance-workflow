@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>研发管理平台 | 整车研发工作流</title>
+    <meta
+      name="description"
+      content="面向汽车整车研发的分层融合管理 App，覆盖阶段门、任务流、验证矩阵、问题闭环和工程发布。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <div class="brand">
+          <span class="brand-mark">
+            <span class="icon icon-compass" aria-hidden="true"></span>
+          </span>
+          <div>
+            <strong>研发管理平台</strong>
+            <span>Vehicle R&D</span>
+          </div>
+        </div>
+
+        <nav class="side-nav">
+          <button class="active" type="button" data-layer-target="overview" data-route="overview">
+            <span class="icon icon-house" aria-hidden="true"></span>
+            项目驾驶舱
+          </button>
+          <button type="button" data-layer-target="overview" data-focus-gate="G5" data-route="gate">
+            <span class="icon icon-compass" aria-hidden="true"></span>
+            阶段门
+          </button>
+          <button type="button" data-layer-target="tasks" data-route="tasks">
+            <span class="icon icon-list-music" aria-hidden="true"></span>
+            任务流
+          </button>
+          <button type="button" data-layer-target="tasks" data-system-filter="车身" data-route="cad">
+            <span class="icon icon-library" aria-hidden="true"></span>
+            CAD 数据
+          </button>
+          <button type="button" data-layer-target="validation" data-system-filter="车身" data-route="cae">
+            <span class="icon icon-audio-lines" aria-hidden="true"></span>
+            CAE 分析
+          </button>
+          <button type="button" data-layer-target="validation" data-route="dvpr">
+            <span class="icon icon-sliders-horizontal" aria-hidden="true"></span>
+            DVP&R
+          </button>
+          <button type="button" data-layer-target="issues" data-route="issues">
+            <span class="icon icon-more-horizontal" aria-hidden="true"></span>
+            问题闭环
+          </button>
+          <button type="button" data-layer-target="release" data-route="release">
+            <span class="icon icon-circle-play" aria-hidden="true"></span>
+            工程发布
+          </button>
+          <button type="button" data-open-performance>
+            <span class="icon icon-audio-lines" aria-hidden="true"></span>
+            性能开发
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="collapse-button" type="button" data-collapse-sidebar title="收起侧边栏">
+            <span class="icon icon-chevron-left" aria-hidden="true"></span>
+            收起
+          </button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="project-select">
+            <button type="button" class="select-button" data-project-menu>
+              <span>EV-Platform X3</span>
+              <span class="icon icon-chevron-right" aria-hidden="true"></span>
+            </button>
+            <div class="project-menu" data-project-options>
+              <button type="button" data-project-option="EV-Platform X3">EV-Platform X3</button>
+              <button type="button" data-project-option="Hybrid-SUV P2">Hybrid-SUV P2</button>
+              <button type="button" data-project-option="MPV-Next M1">MPV-Next M1</button>
+            </div>
+          </div>
+
+          <div class="filter-row" aria-label="全局筛选">
+            <label>
+              阶段
+              <select data-global-stage>
+                <option value="全部阶段">全部阶段</option>
+                <option value="G5">G5 CAE 达标</option>
+                <option value="G6">G6 工装发布</option>
+                <option value="G7">G7 工程样车</option>
+              </select>
+            </label>
+            <label>
+              系统
+              <select data-global-system>
+                <option value="全部系统">全部系统</option>
+                <option value="车身">车身</option>
+                <option value="电池">电池</option>
+                <option value="底盘">底盘</option>
+                <option value="热管理">热管理</option>
+                <option value="NVH">NVH</option>
+              </select>
+            </label>
+            <label>
+              部门
+              <select data-global-dept>
+                <option value="全部部门">全部部门</option>
+                <option value="结构安全部">结构安全部</option>
+                <option value="性能集成部">性能集成部</option>
+                <option value="试验验证部">试验验证部</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="search-box">
+            <span class="icon icon-search" aria-hidden="true"></span>
+            <input type="search" placeholder="搜索功能、文档、问题等" data-search />
+          </label>
+
+          <div class="top-actions">
+            <button class="icon-button notification" type="button" data-show-notifications title="通知">
+              <span class="icon icon-audio-lines" aria-hidden="true"></span>
+              <span class="badge">12</span>
+            </button>
+            <button class="icon-button" type="button" data-open-help title="帮助">
+              <span class="icon icon-compass" aria-hidden="true"></span>
+            </button>
+            <button class="user-button" type="button" data-open-profile>
+              <span class="avatar avatar-photo">赵</span>
+              <span>
+                <strong>赵文祥</strong>
+                <small>项目主任工程师</small>
+              </span>
+            </button>
+          </div>
+        </header>
+
+        <section class="layer-tabs" aria-label="工作层">
+          <button class="active" type="button" data-layer-target="overview" data-route="overview">总览</button>
+          <button type="button" data-layer-target="tasks" data-route="tasks">任务流</button>
+          <button type="button" data-layer-target="validation" data-route="validation">验证矩阵</button>
+          <button type="button" data-layer-target="issues" data-route="issues">问题闭环</button>
+          <button type="button" data-layer-target="release" data-route="release">发布准入</button>
+        </section>
+
+        <div class="main-grid">
+          <section class="content-area">
+            <section class="layer active" data-layer="overview" aria-label="总览驾驶舱">
+              <div class="kpi-grid" data-kpi-grid></div>
+              <section class="panel timeline-panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>阶段门主线</h2>
+                    <p>从目标冻结到 SOP 的整车研发推进状态</p>
+                  </div>
+                  <div class="segmented-control" data-view-density>
+                    <button class="active" type="button" data-density="compact">紧凑</button>
+                    <button type="button" data-density="expanded">展开</button>
+                  </div>
+                </div>
+                <div class="stage-timeline" data-stage-timeline></div>
+              </section>
+
+              <div class="overview-grid">
+                <section class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h2>本阶段关键任务</h2>
+                      <p>G5 CAE 达标阶段需要优先推进的执行项</p>
+                    </div>
+                    <button class="link-button" type="button" data-layer-target="tasks" data-route="tasks">
+                      查看更多
+                      <span class="icon icon-chevron-right" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="table-list" data-overview-tasks></div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h2>验证偏差摘要</h2>
+                      <p>仿真和实车结果的主要偏差项</p>
+                    </div>
+                    <button class="link-button" type="button" data-layer-target="validation" data-route="validation">
+                      查看矩阵
+                      <span class="icon icon-chevron-right" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="matrix-preview" data-validation-preview></div>
+                </section>
+              </div>
+
+              <section class="panel readiness-panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>发布就绪度</h2>
+                    <p>进入工程发布前的准入项状态</p>
+                  </div>
+                  <strong class="readiness-score" data-readiness-score>71%</strong>
+                </div>
+                <div class="release-strip" data-release-strip></div>
+              </section>
+            </section>
+
+            <section class="layer" data-layer="tasks" aria-label="任务流">
+              <div class="layer-toolbar">
+                <div>
+                  <h1>数字样车任务流</h1>
+                  <p>按研发阶段推进结构、CAD、CAE、样件和实车验证任务</p>
+                </div>
+                <div class="toolbar-actions">
+                  <select data-task-filter>
+                    <option value="全部">全部任务</option>
+                    <option value="高">高风险</option>
+                    <option value="进行中">进行中</option>
+                    <option value="阻塞">阻塞</option>
+                  </select>
+                  <button class="primary-button" type="button" data-new-issue>
+                    新增问题
+                  </button>
+                </div>
+              </div>
+              <div class="kanban-board" data-kanban-board></div>
+            </section>
+
+            <section class="layer" data-layer="validation" aria-label="验证矩阵">
+              <div class="layer-toolbar">
+                <div>
+                  <h1>验证矩阵</h1>
+                  <p>关联需求、CAE 结果、实车结果、偏差和关闭标准</p>
+                </div>
+                <div class="toolbar-actions">
+                  <select data-validation-filter>
+                    <option value="全部">全部状态</option>
+                    <option value="偏差">偏差</option>
+                    <option value="复测中">复测中</option>
+                    <option value="阻塞">阻塞</option>
+                    <option value="通过">通过</option>
+                  </select>
+                  <button class="secondary-button" type="button" data-export-report>导出报告</button>
+                </div>
+              </div>
+              <section class="panel matrix-panel">
+                <div class="matrix-table" data-validation-table></div>
+              </section>
+            </section>
+
+            <section class="layer" data-layer="issues" aria-label="问题闭环">
+              <div class="layer-toolbar">
+                <div>
+                  <h1>问题闭环</h1>
+                  <p>统一管理试验、CAE、制造和数据发布阶段暴露的问题</p>
+                </div>
+                <div class="toolbar-actions">
+                  <select data-issue-filter>
+                    <option value="全部">全部问题</option>
+                    <option value="高">高优先级</option>
+                    <option value="中">中优先级</option>
+                    <option value="待根因">待根因</option>
+                    <option value="验证中">验证中</option>
+                  </select>
+                  <button class="primary-button" type="button" data-new-issue>新增问题</button>
+                </div>
+              </div>
+              <div class="issue-layout">
+                <section class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h2>未关闭问题</h2>
+                      <p>按严重等级和关闭风险排序</p>
+                    </div>
+                    <span class="count-pill" data-open-issue-count>0</span>
+                  </div>
+                  <div class="issue-list" data-issue-list></div>
+                </section>
+                <section class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h2>闭环节奏</h2>
+                      <p>本周根因、整改、复测和发布节奏</p>
+                    </div>
+                  </div>
+                  <div class="closure-steps" data-closure-steps></div>
+                </section>
+              </div>
+            </section>
+
+            <section class="layer" data-layer="release" aria-label="发布准入">
+              <div class="layer-toolbar">
+                <div>
+                  <h1>工程发布准入</h1>
+                  <p>检查 CAD、BOM、CAE、DVP&R、问题和工艺状态</p>
+                </div>
+                <div class="toolbar-actions">
+                  <button class="secondary-button" type="button" data-start-change>发起变更</button>
+                  <button class="primary-button" type="button" data-approve-release>批准通过</button>
+                </div>
+              </div>
+              <div class="release-layout">
+                <section class="panel gate-decision-panel">
+                  <div class="panel-header">
+                    <div>
+                      <h2>Gateway 决策</h2>
+                      <p>G5 CAE 达标评审状态</p>
+                    </div>
+                    <span class="status-chip status-progress">进行中</span>
+                  </div>
+                  <div class="decision-grid" data-release-decision></div>
+                </section>
+                <section class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h2>准入检查清单</h2>
+                      <p>未满足项会进入下一轮整改</p>
+                    </div>
+                  </div>
+                  <div class="release-checklist" data-release-checklist></div>
+                </section>
+              </div>
+            </section>
+          </section>
+
+          <aside class="detail-panel" aria-label="详情面板">
+            <div class="detail-header">
+              <div>
+                <p class="eyebrow" data-detail-type>阶段门</p>
+                <h2 data-detail-title>G5 CAE 达标</h2>
+              </div>
+              <button class="icon-button" type="button" data-close-detail title="收起详情">
+                <span class="icon icon-x" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="detail-body" data-detail-body></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="modal" data-modal>
+      <form method="dialog" class="modal-card" data-modal-form>
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">问题登记</p>
+            <h2>新增研发问题</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-modal>
+            <span class="icon icon-x" aria-hidden="true"></span>
+          </button>
+        </div>
+        <label>
+          问题描述
+          <input name="title" type="text" value="前纵梁局部强度偏差需复核" required />
+        </label>
+        <div class="modal-grid">
+          <label>
+            所属系统
+            <select name="system">
+              <option>车身</option>
+              <option>电池</option>
+              <option>底盘</option>
+              <option>热管理</option>
+              <option>NVH</option>
+            </select>
+          </label>
+          <label>
+            优先级
+            <select name="priority">
+              <option>高</option>
+              <option>中</option>
+              <option>低</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          责任人
+          <input name="owner" type="text" value="周强" required />
+        </label>
+        <div class="modal-actions">
+          <button class="secondary-button" type="button" data-close-modal>取消</button>
+          <button class="primary-button" type="submit">保存问题</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

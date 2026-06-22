@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>整车性能开发工作流 | 增程全尺寸 SUV</title>
+    <meta
+      name="description"
+      content="面向增程全尺寸 SUV 的整车性能开发工作流，覆盖 M5-M0 阶段门、目标矩阵、属性集成、CAE、DVP&R、问题闭环和 RACI。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="performance-workflow.css" />
+  </head>
+  <body class="performance-body">
+    <div class="perf-shell">
+      <aside class="perf-sidebar">
+        <a class="perf-back" href="index.html#overview">
+          <span class="icon icon-chevron-left" aria-hidden="true"></span>
+          返回研发平台
+        </a>
+        <div class="perf-brand">
+          <span class="brand-mark">
+            <span class="icon icon-audio-lines" aria-hidden="true"></span>
+          </span>
+          <div>
+            <strong>整车性能开发</strong>
+            <span>EREV Full-size SUV</span>
+          </div>
+        </div>
+        <nav class="perf-nav" aria-label="整车性能开发导航">
+          <button class="active" type="button" data-perf-tab="cockpit">性能驾驶舱</button>
+          <button type="button" data-perf-tab="targets">目标矩阵</button>
+          <button type="button" data-perf-tab="integration">属性集成</button>
+          <button type="button" data-perf-tab="cae">CAE 与仿真</button>
+          <button type="button" data-perf-tab="dvpr">DVP&R 验证</button>
+          <button type="button" data-perf-tab="issues">问题闭环</button>
+          <button type="button" data-perf-tab="raci">RACI 责任</button>
+        </nav>
+      </aside>
+
+      <main class="perf-main">
+        <header class="perf-header">
+          <div>
+            <p class="eyebrow">M5-M0 性能开发主线</p>
+            <h1>增程全尺寸 SUV 整车性能开发工作流</h1>
+            <p>1.5TD 增程系统 · 82.5 kWh 电池 · 概念设计及工程数据开发阶段</p>
+          </div>
+          <div class="perf-header-actions">
+            <label class="perf-select">
+              属性域
+              <select data-domain-filter>
+                <option value="全部">全部属性</option>
+                <option value="碰撞安全">碰撞安全</option>
+                <option value="操稳平顺">操稳平顺</option>
+                <option value="经济性">经济性</option>
+                <option value="人机舒适">人机舒适</option>
+                <option value="NVH">NVH</option>
+              </select>
+            </label>
+            <button class="secondary-button" type="button" data-export-workflow>导出评审包</button>
+          </div>
+        </header>
+
+        <section class="perf-kpis" data-perf-kpis></section>
+
+        <section class="perf-tab active" data-perf-panel="cockpit">
+          <section class="perf-panel">
+            <div class="perf-panel-header">
+              <div>
+                <h2>阶段门主流程</h2>
+                <p>以市场洞察、目标冻结、工程数据冻结、样车验证、SOP 和上市发布为主线。</p>
+              </div>
+              <span class="status-chip status-progress">当前：M3 工程数据冻结</span>
+            </div>
+            <div class="perf-gates" data-perf-gates></div>
+          </section>
+
+          <div class="perf-two-col">
+            <section class="perf-panel">
+              <div class="perf-panel-header">
+                <div>
+                  <h2>关键属性优先级</h2>
+                  <p>项目成败属性按优先级跟踪，阶段门前必须完成目标平衡。</p>
+                </div>
+              </div>
+              <div class="priority-stack" data-priority-stack></div>
+            </section>
+
+            <section class="perf-panel">
+              <div class="perf-panel-header">
+                <div>
+                  <h2>本阶段工作包</h2>
+                  <p>M3 阶段聚焦目标下探、CAE 签核、DVP&R 建立和风险收敛。</p>
+                </div>
+              </div>
+              <div class="work-package-list" data-work-packages></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="perf-tab" data-perf-panel="targets">
+          <section class="perf-panel">
+            <div class="perf-panel-header">
+              <div>
+                <h2>性能目标分解矩阵</h2>
+                <p>统一管理目标值、预测值、实测值、差距、责任人和关闭状态。</p>
+              </div>
+            </div>
+            <div class="perf-table target-table" data-target-table></div>
+          </section>
+        </section>
+
+        <section class="perf-tab" data-perf-panel="integration">
+          <section class="perf-panel">
+            <div class="perf-panel-header">
+              <div>
+                <h2>属性集成与冲突管理</h2>
+                <p>识别性能冲突，组织联合调试计划，完成属性平衡和签核。</p>
+              </div>
+            </div>
+            <div class="integration-grid" data-conflict-grid></div>
+          </section>
+        </section>
+
+        <section class="perf-tab" data-perf-panel="cae">
+          <section class="perf-panel">
+            <div class="perf-panel-header">
+              <div>
+                <h2>CAE 与试验相关性</h2>
+                <p>CAE 用于方案筛选、目标预测、设计签核和 M2 试验相关性闭环。</p>
+              </div>
+            </div>
+            <div class="perf-table cae-table" data-cae-table></div>
+          </section>
+        </section>
+
+        <section class="perf-tab" data-perf-panel="dvpr">
+          <section class="perf-panel">
+            <div class="perf-panel-header">
+              <div>
+                <h2>DVP&R 验证计划</h2>
+                <p>每个性能目标绑定验证方法、样车配置、通过标准、报告编号和问题单。</p>
+              </div>
+            </div>
+            <div class="perf-table dvpr-table" data-dvpr-table></div>
+          </section>
+        </section>
+
+        <section class="perf-tab" data-perf-panel="issues">
+          <section class="perf-panel">
+            <div class="perf-panel-header">
+              <div>
+                <h2>性能问题闭环</h2>
+                <p>所有偏差统一进入问题单，闭环到根因、措施、复测和签核证据。</p>
+              </div>
+            </div>
+            <div class="issue-board" data-performance-issues></div>
+          </section>
+        </section>
+
+        <section class="perf-tab" data-perf-panel="raci">
+          <section class="perf-panel">
+            <div class="perf-panel-header">
+              <div>
+                <h2>RACI 责任矩阵</h2>
+                <p>明确整车性能、项目、系统、CAE、试验、质量、制造、采购和供应商责任。</p>
+              </div>
+            </div>
+            <div class="perf-table raci-table" data-raci-table></div>
+          </section>
+        </section>
+      </main>
+
+      <aside class="perf-detail" aria-label="工作流详情">
+        <div class="detail-header">
+          <div>
+            <p class="eyebrow" data-perf-detail-type>阶段门</p>
+            <h2 data-perf-detail-title>M3 工程数据冻结</h2>
+          </div>
+        </div>
+        <div data-perf-detail-body></div>
+      </aside>
+    </div>
+
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+    <script src="performance-workflow.js"></script>
+  </body>
+</html>
